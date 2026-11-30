@@ -52,9 +52,9 @@ d-i user-setup/allow-password-weak boolean true
 d-i debian-installer/locale string en_US.UTF-8
 
 # Keyboard selection.
-d-i keyboard-configuration/layoutcode string us
-d-i keyboard-configuration/xkb-keymap select us
-d-i keyboard-configuration/variantcode string
+d-i keyboard-configuration/layout select English (US)
+d-i keyboard-configuration/xkb-keymap select American English
+d-i keyboard-configuration/variant select English (US) - English (US, euro on 5)
 
 # Clock and time zone setup
 d-i clock-setup/utc boolean true

@@ -9,7 +9,7 @@ readonly CONTAINER_FILE_PATH="${SCRIPT_DIR}/docker/Dockerfile"
 readonly BUILD_SCRIPT_PATH="${SCRIPT_DIR}/docker/build_iso.sh"
 readonly PRESEED_DIR="${SCRIPT_DIR}/preseed"
 
-readonly ISO_PUBLISHER="Linux Repair Cafe"
+readonly ISO_PUBLISHER="Repair Cafe Ede-Bennekom"
 readonly DATE_STAMP="$(date '+%Y.%m.%d')"
 
 readonly CONTAINER_NAME="iso_builder"
