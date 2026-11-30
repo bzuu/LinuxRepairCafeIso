@@ -210,12 +210,14 @@ install_packages() {
     mount --bind /dev  "$SQUASHFS_DIR/dev"                         || die "Failed to mount /dev into chroot"
     mount --bind /proc "$SQUASHFS_DIR/proc"                        || die "Failed to mount /proc into chroot"
     mount --bind /sys  "$SQUASHFS_DIR/sys"                         || die "Failed to mount /proc into chroot"
-    mount --bind /etc/resolv.conf  "$SQUASHFS_DIR/etc/resolv.conf" || die "Failed to mount /etc/resolv.conf into chroot"
+    readonly TMPRESOLVE="/tmp/tmp-resolve.conf"
+    echo "nameserver 1.1.1.1" > "$TMPRESOLVE"
+    mount --bind "$TMPRESOLVE"  "$SQUASHFS_DIR/etc/resolv.conf" || die "Failed to mount /etc/resolv.conf into chroot"
     
-    log "Installing packages inside chroot: ${SQUASHFS_DIR}"
+    log "Installing and upgrading packages inside chroot: ${SQUASHFS_DIR}"
     chroot "$SQUASHFS_DIR" /bin/bash -c "
         export DEBIAN_FRONTEND=noninteractive
-        apt-get install -y ${packages} || exit 1
+        apt-get update && apt-get upgrade -y && apt-get install -y ${packages} || exit 1
     " || die "Failed to install packages inside chroot"
 
     log "Unmounting /dev, /proc, /sys inside chroot: ${SQUASHFS_DIR}"
@@ -223,6 +225,7 @@ install_packages() {
     umount "$SQUASHFS_DIR/proc"            || die "Failed to unmount /proc"
     umount "$SQUASHFS_DIR/sys"             || die "Failed to unmount /sys"
     umount "$SQUASHFS_DIR/etc/resolv.conf" || die "Failed to unmount /etc/resolv.conf"
+    rm "$TMPRESOLVE"
     
     # Repack squashfs
     log "Removing old squashfs: ${squashfs}"
